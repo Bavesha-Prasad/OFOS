@@ -7,7 +7,7 @@
   <groupId>SE</groupId>
   <artifactId>OFOS</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  <packaging>war</packaging>
+  <packaging>jar</packaging>
 
   <name>OFOS Maven Webapp</name>
   <!-- FIXME change it to the project's website -->
@@ -20,13 +20,60 @@
   </properties>
 
   <dependencies>
+  <dependency>
+ 	 <groupId>junit</groupId>
+  	<artifactId>junit</artifactId>
+  	<version>4.13.1</version>
+  	<scope>test</scope>
+	</dependency>
+	
+  <dependency>
+  	<groupId>javax.servlet</groupId>
+  	<artifactId>javax.servlet-api</artifactId>
+  	<version>4.0.1</version>
+  </dependency>
+  
+  <dependency>
+  	<groupId>javax.annotation</groupId>
+  	<artifactId>javax.annotation-api</artifactId>
+  	<version>1.2</version>
+  </dependency>
+  
+  <dependency>
+  <groupId>javax.inject</groupId>
+  <artifactId>javax.inject</artifactId>
+  <version>1</version>
+  </dependency>
+  <!-- https://mvnrepository.com/artifact/javax.servlet.jsp/javax.servlet.jsp-api -->
+	<dependency>
+    	<groupId>javax.servlet.jsp</groupId>
+  		<artifactId>javax.servlet.jsp-api</artifactId>
+    	<version>2.3.3</version>
+    	<scope>provided</scope>
+	</dependency>
+  	<dependency>
+  	<groupId>org.hamcrest</groupId>
+  	<artifactId>hamcrest-core</artifactId>
+  	<version>1.3</version>
+  	</dependency>
+  	<dependency>
+    <groupId>javax.servlet</groupId>
+    <artifactId>jstl</artifactId>
+    <version>1.2</version>
+	</dependency>
+  	<!-- https://mvnrepository.com/artifact/javax.servlet.jsp.jstl/jstl -->
+
+</dependencies>
+
+<dependencyManagement>
+  <dependencies>
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.13.1</version>
-      <scope>test</scope>
+      <groupId>conflicting-library-group</groupId>
+      <artifactId>conflicting-library-artifact</artifactId>
+      <version>desired-version</version>
     </dependency>
   </dependencies>
+</dependencyManagement>
 
   <build>
     <finalName>OFOS</finalName>
@@ -61,6 +108,15 @@
           <artifactId>maven-deploy-plugin</artifactId>
           <version>3.1.2</version>
         </plugin>
+        <plugin>
+      		<groupId>org.apache.maven.plugins</groupId>
+      		<artifactId>maven-compiler-plugin</artifactId>
+      		<version>3.11.0</version> <!-- Use latest if possible -->
+      	<configuration>
+        	<source>17</source>
+        	<target>17</target>
+      	</configuration>
+      </plugin>
       </plugins>
     </pluginManagement>
   </build>
